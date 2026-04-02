@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clock</title>
+    <style>
+        body {
+            background-color: rgb(235, 235, 235);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+        }
+        .title {
+            text-align: center;
+            padding: 50px;
+            font-size: 60px;
+            font-family: sans-serif;
+            color: white;
+            background-color: rgb(13, 98, 255);
+        }
+        .male {
+            display: flex;
+            justify-content: center;
+        }
+        .female {
+            margin: 50px;
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            background-color: aqua;
+        }
+        .female p {
+            text-align: center;
+            font-size: 40px;
+            padding: 10px;
+            font-family: sans-serif;
+        }
+        .timebox {
+            display: flex;
+            flex-direction: row;
+        }
+        .timebox .intbox {
+            background-color: rgb(255, 255, 255);
+            padding: 2.5px;
+            margin: 10px;
+        }
+        .timebox .semi {
+            font-size: 50px;
+            align-self: center;
+        }
+        .intbox p {
+            font-size: 50px;
+            text-align: left;
+            padding: 0;
+            margin: 0;
+        }
+        .desc {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background-color: lightblue;
+            text-align: center;
+            padding: 15px 0px 15px 0px;
+            font-size: 30px;
+            color: black;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1 class="title">Clock</h1>
+    <div class="male">
+        <div class="female">
+            <p>Eastern Time</p>
+            <div id="timebox" class="timebox">
+                <div style="height: 59px; width: 56px;" class="intbox"><p id="hour">24</p></div>
+                <div class="semi">:</div>
+                <div style="height: 59px; width: 56px;" class="intbox"><p id="minute">59</p></div>
+                <div class="semi">:</div>
+                <div style="height: 59px; width: 56px;" class="intbox"><p id="second">59</p></div>
+                <div class="semi">.</div>
+                <div style="height: 59px; width: 112px;" class="intbox"><p id="milisecond">0004</p></div>
+            </div>
+        </div>
+    </div>
+    <div class="desc">
+        <p>This is a time clock that is super cool</p>
+    </div>
+</body>
+
+<script>
+    timebox = document.getElementById("timebox");
+    hour = document.getElementById("hour");
+    minute = document.getElementById("minute");
+    second = document.getElementById("second");
+    millisecond = document.getElementById("milisecond");
+
+
+    function uTime() {
+        const now = new Date();
+        const hours = String(now.getHours()).padStart(2, '0');
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        const seconds = String(now.getSeconds()).padStart(2, '0');
+        const milliseconds = String(now.getMilliseconds()).padStart(3, '0');
+        hour.textContent = `${hours}`;
+        minute.textContent = `${minutes}`;
+        second.textContent = `${seconds}`;
+        millisecond.textContent = `${milliseconds}`;
+        requestAnimationFrame(uTime);
+    }
+    uTime();
+</script>
+</html>
